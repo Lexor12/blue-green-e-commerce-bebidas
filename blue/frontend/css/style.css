@@ -1,0 +1,9 @@
+/*Aqui pondremos configuraciones globales*/
+/*Ps al final no puse nada xdxdxd*/
+body {
+    background-color: #f0f4f8;
+}
+
+.navbar {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}

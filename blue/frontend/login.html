@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" href="assets/icons/icon_ecommerce.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Login</title>
+    <style>
+        body {
+            background-image: url('assets/backgrounds/bg_login.avif');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed; 
+        }
+    </style>
+</head>
+<body class="bg-light d-flex align-items-center justify-content-center min-vh-100">
+    <div class="card shadow p-4" style="width: 100%; max-width: 420px;">
+        
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">E-commerce Bebidas</h2>
+            <p class="text-muted">Inicia sesión o regístrate</p>
+        </div>
+
+        <ul class="nav nav-tabs mb-4" id="authTabs">
+            <li class="nav-item w-50 text-center">
+                <button class="nav-link active w-100" id="tab-login" onclick="showTab('login')">
+                    Iniciar sesión
+                </button>
+            </li>
+            <li class="nav-item w-50 text-center">
+                <button class="nav-link w-100" id="tab-register" onclick="showTab('register')">
+                    Registrarse
+                </button>
+            </li>
+        </ul>
+
+        <div id="alerta" class="alert alert-danger d-none" role="alert"></div>
+        <div id="alertaOk" class="alert alert-success d-none" role="alert"></div>
+
+        <div id="form-login">
+            <div class="mb-3">
+                <label class="form-label">Usuario</label>
+                <input type="text" id="login-username" class="form-control" placeholder="Tu usuario">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Contraseña</label>
+                <input type="password" id="login-password" class="form-control" placeholder="Tu contraseña">
+            </div>
+            <button class="btn btn-primary w-100" onclick="handleLogin()">
+                Entrar
+            </button>
+        </div>
+
+        <div id="form-register" class="d-none">
+            <div class="mb-3">
+                <label class="form-label">Usuario</label>
+                <input type="text" id="reg-username" class="form-control" placeholder="Elige un nombre usuario">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Contraseña</label>
+                <input type="password" id="reg-password" class="form-control" placeholder="Elige una contraseña">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Confirmar contraseña</label>
+                <input type="password" id="reg-password2" class="form-control" placeholder="Repite la contraseña">
+            </div>
+            <button class="btn btn-success w-100" onclick="handleRegistro()">
+                Crear cuenta
+            </button>
+        </div>
+    </div>
+</body>
+<script src="js/config/config.js"></script>
+<script src="js/config/auth.js"></script>
+<script src="js/config/api.js"></script>
+<script src="js/login.js"></script>
+</html>

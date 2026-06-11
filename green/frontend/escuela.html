@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" href="assets/icons/icon_ecommerce.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Mi Escuela</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!--ESTA ES LA MODIFICACIÓN QUE HICE-->
+    <nav class="navbar navbar-expand-lg navbar-dark p-3" style="background-color: #16a34a;">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">E-commerce Bebidas</a>
+            <div class="d-flex gap-2">
+                <a class="btn btn-outline-light btn-sm" href="historial.html">Mis pedidos</a>
+                <button class="btn btn-outline-light btn-sm" onclick="logout()">Cerrar sesión</button>
+            </div>
+        </div>
+    </nav>
+    <main class="container py-5" style="max-width: 600px;">
+
+        <a href="index.html" class="text-decoration-none text-muted mb-3 d-block">← Volver al catálogo</a>
+
+        <div id="loading" class="text-center py-5">
+            <div class="spinner-border text-primary"></div>
+            <p class="mt-2 text-muted">Cargando...</p>
+        </div>
+        <div id="alerta" class="alert alert-danger d-none"></div>
+        <div id="alertaOk" class="alert alert-success d-none"></div>
+
+        <div id="vista-escuela" class="d-none">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="mb-0 fw-bold">Mi Escuela</h5>
+                        <span id="escuela-estatus" class="badge"></span>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <p class="text-muted small mb-0">Nombre</p>
+                            <p class="fw-semibold mb-0" id="esc-nombre"></p>
+                        </div>
+                        <div class="col-12">
+                            <hr class="my-1">
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="text-muted small mb-0">Ubicación</p>
+                            <p class="fw-semibold mb-0" id="esc-ubicacion"></p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="text-muted small mb-0">Nivel académico</p>
+                            <p class="fw-semibold mb-0" id="esc-nivel"></p>
+                        </div>
+                        <div class="col-12">
+                            <hr class="my-1">
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="text-muted small mb-0">Teléfono</p>
+                            <p class="fw-semibold mb-0" id="esc-telefono"></p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="text-muted small mb-0">ID Escuela</p>
+                            <p class="fw-semibold mb-0 text-muted" id="esc-id"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="vista-formulario" class="d-none">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-1">Registrar escuela</h5>
+                    <p class="text-muted small mb-4">Aún no tienes una escuela asociada. Completa los datos.</p>
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre de la escuela</label>
+                        <input type="text" id="form-nombre" class="form-control" placeholder="Ej. Instituto Tecnológico de Occidente">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Ubicación</label>
+                        <input type="text" id="form-ubicacion" class="form-control" placeholder="Ciudad, Estado">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nivel académico</label>
+                        <select id="form-nivel" class="form-select">
+                            <option value="">Selecciona un nivel</option>
+                            <option value="primaria">Primaria</option>
+                            <option value="secundaria">Secundaria</option>
+                            <option value="preparatoria">Preparatoria</option>
+                            <option value="universidad">Universidad</option>
+                            <option value="posgrado">Posgrado</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label">Teléfono</label>
+                        <input type="tel" id="form-telefono" class="form-control" placeholder="10 dígitos">
+                    </div>
+
+                    <button class="btn btn-primary w-100" onclick="registrarEscuela()">
+                        Registrar escuela
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+<script src="js/config/config.js"></script>
+<script src="js/config/auth.js"></script>
+<script src="js/config/api.js"></script>
+<script src="js/escuela.js"></script>
+</html>
